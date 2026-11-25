@@ -1,0 +1,19 @@
+# compiled output
+/dist
+**/node_modules
+
+# Tests
+/coverage
+
+# environment variable files
+.env
+.env.*
+!.env.example
+
+# version control and logs
+.git
+*.log
+
+# docker files
+Dockerfile
+.dockerignore

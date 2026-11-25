@@ -37,8 +37,10 @@ services:
     restart: unless-stopped
 
   app-migrate:
-    build: .
-    image: memes-backend:latest
+    build:
+      context: .
+      target: BUILDER
+    image: memes-backend-migrate:latest
     command: ["pnpm", "db:migrate"]
     environment:
       - DATABASE_URL=postgres://postgres:postgres@app-db:5432/memes
@@ -47,6 +49,7 @@ services:
     depends_on:
       app-db:
         condition: service_healthy
+    restart: "no"
 
 volumes:
   memes-pgdata:

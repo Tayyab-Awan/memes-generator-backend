@@ -2,9 +2,9 @@ services:
   app-db:
     image: postgres:17
     environment:
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=postgres
-      - POSTGRES_DB=memes
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB}
     ports:
       - "127.0.0.1:5433:5432"
     volumes:
@@ -26,7 +26,7 @@ services:
     env_file:
       - .env
     environment:
-      - DATABASE_URL=postgres://postgres:postgres@app-db:5432/memes
+      - DATABASE_URL=postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@app-db:5432/${POSTGRES_DB}
     networks:
       - memes-net
     depends_on:
@@ -34,6 +34,12 @@ services:
         condition: service_healthy
       app-migrate:
         condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:5000/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
     restart: unless-stopped
 
   app-migrate:
@@ -43,7 +49,7 @@ services:
     image: memes-backend-migrate:latest
     command: ["pnpm", "db:migrate"]
     environment:
-      - DATABASE_URL=postgres://postgres:postgres@app-db:5432/memes
+      - DATABASE_URL=postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@app-db:5432/${POSTGRES_DB}
     networks:
       - memes-net
     depends_on:

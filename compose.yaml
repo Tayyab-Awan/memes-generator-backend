@@ -10,7 +10,7 @@ services:
     volumes:
       -  memes-pgdata:/var/lib/postgresql/data
     networks:
-      - memes-net
+      - memes-internal
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d memes"]
       interval: 5s
@@ -28,7 +28,8 @@ services:
     environment:
       - DATABASE_URL=postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@app-db:5432/${POSTGRES_DB}
     networks:
-      - memes-net
+      - memes-shared 
+      - memes-internal
     depends_on:
       app-db:
         condition: service_healthy
@@ -51,7 +52,7 @@ services:
     environment:
       - DATABASE_URL=postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@app-db:5432/${POSTGRES_DB}
     networks:
-      - memes-net
+      - memes-internal
     depends_on:
       app-db:
         condition: service_healthy
@@ -61,5 +62,7 @@ volumes:
   memes-pgdata:
 
 networks:
-  memes-net:
-    driver: bridge
+  memes-shared:
+    external: true
+  memes-internal:
+    internal: true

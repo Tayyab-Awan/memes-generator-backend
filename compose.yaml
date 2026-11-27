@@ -12,7 +12,7 @@ services:
     networks:
       - memes-internal
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d memes"]
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
       interval: 5s
       timeout: 3s
       retries: 5

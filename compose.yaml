@@ -20,7 +20,7 @@ services:
 
   app-backend:
     build: .
-    image: memes-backend:latest
+    image: ${REGISTRY:-}memes-backend:${IMAGE_TAG:-latest}
     ports:
       - "127.0.0.1:5000:5000"
     env_file:
@@ -47,7 +47,7 @@ services:
     build:
       context: .
       target: BUILDER
-    image: memes-backend-migrate:latest
+    image: ${REGISTRY:-}memes-backend-migrate:${IMAGE_TAG:-latest}
     command: ["pnpm", "db:migrate"]
     environment:
       - DATABASE_URL=postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@app-db:5432/${POSTGRES_DB}

@@ -5,10 +5,13 @@
 # Tests
 /coverage
 
+backups/
+
 # environment variable files
 .env
 .env.*
 !.env.example
+.deploy.env
 
 # version control and logs
 .git
